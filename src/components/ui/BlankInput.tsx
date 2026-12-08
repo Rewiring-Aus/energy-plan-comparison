@@ -1,5 +1,3 @@
-import { RoughBox } from './RoughBox';
-
 interface BlankInputProps {
   value: number | null;
   onChange: (value: number | null) => void;
@@ -9,10 +7,9 @@ interface BlankInputProps {
   step?: number;
   width?: number; // characters
   prefix?: string;
-  seed?: number;
 }
 
-/** An inline numeric input sitting in prose, wrapped in a hand-drawn rough.js box. */
+/** An inline numeric input sitting in prose, drawn as a Go Electric field. */
 export function BlankInput({
   value,
   onChange,
@@ -22,10 +19,9 @@ export function BlankInput({
   step = 1,
   width = 5,
   prefix,
-  seed = 3,
 }: BlankInputProps) {
   return (
-    <RoughBox className="blank" seed={seed}>
+    <span className="blank">
       <span className="blank-input-wrap">
         {prefix && <span className="blank-prefix">{prefix}</span>}
         <input
@@ -44,6 +40,6 @@ export function BlankInput({
           }}
         />
       </span>
-    </RoughBox>
+    </span>
   );
 }

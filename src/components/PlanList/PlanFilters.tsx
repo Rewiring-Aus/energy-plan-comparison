@@ -77,7 +77,7 @@ export function PlanFilters({ shown, total, area }: { shown: number; total: numb
             {tipOpen && (
               <div className="info-tip" role="tooltip">
                 A <strong>demand charge</strong> bills you on your single highest half-hour of power draw (in kW) each
-                month — on top of your usage charges. It can sting homes that run big loads at once (EV + aircon + oven),
+                month, on top of your usage charges. It can sting homes that run big loads at once (EV + aircon + oven),
                 even if total energy use is modest.
               </div>
             )}

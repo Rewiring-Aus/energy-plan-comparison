@@ -1,7 +1,6 @@
 import { useUsageStore, baselineDaily } from '../../store/usageStore';
 import { BlankInput } from '../ui/BlankInput';
 import { BlankSelect } from '../ui/BlankSelect';
-import { RoughBox } from '../ui/RoughBox';
 import { dailyToPeriodKwh } from '../../lib/usageModel';
 import { estimatedDailyKwh } from '../../data/applianceProfiles';
 import { stateForPostcode } from '../../data/energyModel';
@@ -94,7 +93,7 @@ export function HomeModelSentence({ open = true, collapsible = false, onToggle }
 
       <p className="sentence">
         <span className="lead">We live in postcode</span>{' '}
-        <RoughBox className="blank" seed={20}>
+        <span className="blank">
           <span className="blank-input-wrap">
             <input
               className="blank-input"
@@ -107,18 +106,18 @@ export function HomeModelSentence({ open = true, collapsible = false, onToggle }
               onChange={(e) => setPostcode(e.target.value.replace(/\D/g, '').slice(0, 4))}
             />
           </span>
-        </RoughBox>
+        </span>
         .{' '}
         <span className="lead">We're</span>{' '}
-        <BlankSelect value={home.occupants} options={OCCUPANTS} numeric onChange={(v) => setHome({ occupants: v })} seed={21} />{' '}
+        <BlankSelect value={home.occupants} options={OCCUPANTS} numeric onChange={(v) => setHome({ occupants: v })} />{' '}
         people with{' '}
-        <BlankSelect value={home.hotWater} options={HOT_WATER} onChange={(v) => setHome({ hotWater: v as never })} seed={22} />{' '}
+        <BlankSelect value={home.hotWater} options={HOT_WATER} onChange={(v) => setHome({ hotWater: v as never })} />{' '}
         hot water,{' '}
-        <BlankSelect value={home.cooking} options={COOKING} onChange={(v) => setHome({ cooking: v as never })} seed={23} />{' '}
+        <BlankSelect value={home.cooking} options={COOKING} onChange={(v) => setHome({ cooking: v as never })} />{' '}
         cooking,{' '}
-        <BlankSelect value={home.heating} options={HEATING} onChange={(v) => setHome({ heating: v as never })} seed={24} />{' '}
+        <BlankSelect value={home.heating} options={HEATING} onChange={(v) => setHome({ heating: v as never })} />{' '}
         heating and{' '}
-        <BlankSelect value={home.aircon} options={AIRCON} onChange={(v) => setHome({ aircon: v as never })} seed={25} />{' '}
+        <BlankSelect value={home.aircon} options={AIRCON} onChange={(v) => setHome({ aircon: v as never })} />{' '}
         air-con.
       </p>
       <p className="sentence">
@@ -130,7 +129,7 @@ export function HomeModelSentence({ open = true, collapsible = false, onToggle }
             { value: 'yes', label: 'have' },
           ]}
           onChange={(v) => setHome({ poolPump: v === 'yes' })}
-          seed={26}
+         
         />{' '}
         a pool, run{' '}
         <BlankSelect
@@ -140,24 +139,24 @@ export function HomeModelSentence({ open = true, collapsible = false, onToggle }
           onChange={(v) =>
             setHome({ evCount: v, ...(v > 0 && !home.evKmPerWeek ? { evKmPerWeek: 200 } : {}) })
           }
-          seed={27}
+         
         />{' '}
         EV(s)
         {home.evCount > 0 && (
           <>
             {' '}driven{' '}
-            <BlankInput value={home.evKmPerWeek || null} onChange={(v) => setHome({ evKmPerWeek: v ?? 0 })} placeholder="200" width={6} seed={28} />{' '}
+            <BlankInput value={home.evKmPerWeek || null} onChange={(v) => setHome({ evKmPerWeek: v ?? 0 })} placeholder="200" width={6} />{' '}
             km/week, charged{' '}
-            <BlankSelect value={home.evCharge} options={EV_CHARGE} onChange={(v) => setHome({ evCharge: v as never })} seed={29} />
+            <BlankSelect value={home.evCharge} options={EV_CHARGE} onChange={(v) => setHome({ evCharge: v as never })} />
           </>
         )}
         , and have{' '}
-        <BlankInput value={home.solarKw || null} onChange={(v) => setHome({ solarKw: v ?? 0 })} placeholder="0" width={3} step={0.5} seed={30} />{' '}
+        <BlankInput value={home.solarKw || null} onChange={(v) => setHome({ solarKw: v ?? 0 })} placeholder="0" width={3} step={0.5} />{' '}
         kW of solar
         {home.solarKw > 0 && (
           <>
             {' '}with a{' '}
-            <BlankInput value={home.batteryKwh || null} onChange={(v) => setHome({ batteryKwh: v ?? 0 })} placeholder="0" width={3} step={0.5} seed={31} />{' '}
+            <BlankInput value={home.batteryKwh || null} onChange={(v) => setHome({ batteryKwh: v ?? 0 })} placeholder="0" width={3} step={0.5} />{' '}
             kWh battery
           </>
         )}
@@ -173,14 +172,14 @@ export function HomeModelSentence({ open = true, collapsible = false, onToggle }
             onChange={(v) => setBaseline(v)}
             placeholder={String(estPeriod)}
             width={7}
-            seed={32}
+           
           />{' '}
           kWh per{' '}
           <BlankSelect
             value={period}
             options={PERIOD_OPTS as unknown as { value: string; label: string }[]}
             onChange={(v) => setPeriod(v as typeof period)}
-            seed={33}
+           
           />
           .
         </p>

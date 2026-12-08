@@ -74,10 +74,23 @@ export default function App() {
 
   return (
     <div className="app">
+      <header className="site">
+        <div className="site-bar">
+          <a className="site-logo" href="https://www.rewiringaustralia.org/">
+            <img src={`${import.meta.env.BASE_URL}ra-logo-black.png`} alt="Rewiring Australia" />
+          </a>
+          <a className="nav-button" href="https://www.rewiringaustralia.org/">
+            About Rewiring Australia
+          </a>
+        </div>
+      </header>
       <div className="layout">
         <div className="left-col">
           <header className="app-header">
-            <h1>Find your best energy plan</h1>
+            <p className="eyebrow">Energy plan comparison</p>
+            <h1>
+              Find your <span className="hl">best energy plan</span>
+            </h1>
             <p>
               Wondering about changing plans or trying to use the new 3 hours of free power? This tool will help
               you see if you can move your energy usage around during the day to save more on your bills.
@@ -112,7 +125,7 @@ export default function App() {
                 }}
                 disabled={!dnsp}
               >
-                Show my energy plan options →
+                Show my energy plan options
               </button>
             </div>
           )}

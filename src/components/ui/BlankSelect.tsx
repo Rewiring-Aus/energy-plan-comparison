@@ -1,5 +1,3 @@
-import { RoughBox } from './RoughBox';
-
 interface Option<T extends string | number> {
   value: T;
   label: string;
@@ -11,19 +9,17 @@ interface BlankSelectProps<T extends string | number> {
   onChange: (value: T) => void;
   /** Treat option values as numbers when calling onChange. */
   numeric?: boolean;
-  seed?: number;
 }
 
-/** An inline <select> sitting in prose, wrapped in a hand-drawn rough.js box. */
+/** An inline <select> sitting in prose, drawn as a Go Electric field. */
 export function BlankSelect<T extends string | number>({
   value,
   options,
   onChange,
   numeric,
-  seed = 2,
 }: BlankSelectProps<T>) {
   return (
-    <RoughBox className="blank" seed={seed}>
+    <span className="blank">
       <select
         className="blank-select"
         value={String(value)}
@@ -38,6 +34,6 @@ export function BlankSelect<T extends string | number>({
           </option>
         ))}
       </select>
-    </RoughBox>
+    </span>
   );
 }

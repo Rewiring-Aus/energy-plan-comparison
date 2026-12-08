@@ -23,34 +23,36 @@ const SLOT = PLOT_W / 24;
 const BAR_W = SLOT * 0.78;
 const BAR_PAD = (SLOT - BAR_W) / 2;
 
-const TOU_FILL: Record<TouLabel, string> = { PEAK: '#c0392b', SHOULDER: '#e08a1e', OFFPEAK: '#4f9e6a' };
+// Chart palette: Go Electric tokens where one fits (error red, green, teal, purple, ink), mid-tones
+// elsewhere so labelled bars stay readable.
+const TOU_FILL: Record<TouLabel, string> = { PEAK: '#b3261e', SHOULDER: '#d97a12', OFFPEAK: '#2f8a5c' };
 const FLAT_FILL = '#4a00c3';
-const FREE_FILL = '#12c46e'; // vivid green — free periods should pop vs the muted off-peak green
+const FREE_FILL = '#12c46e'; // vivid green: free periods should pop against the muted off-peak green
 const EXPORT_FILL = '#3b7dd8';
 const WHOLESALE_FILL = '#6b46c1';
 const PRICE_LINE = '#e0a020';
 // Off-peak scales green (cheapest) → yellow-green (dearest) by price, like the shoulder ramp.
-const OFFPEAK_LOW = '#4f9e6a';
+const OFFPEAK_LOW = '#2f8a5c';
 const OFFPEAK_HIGH = '#8faa39';
 /** Fixed (time-independent) charges in the strip under the billed chart. */
-const FIXED_FILL = '#56607a';
+const FIXED_FILL = '#6b6580';
 /** Height of that strip, below the x-axis labels (viewBox units). */
 const STRIP_H = 58;
-const TOTAL_FILL = '#2b2540';
+const TOTAL_FILL = '#1b1530';
 /** How long the dashed "before" outline lingers after a flexible-load toggle (matches the CSS fade). */
 const GHOST_MS = 1800;
 /** How long the savings badge stays up after a toggle (the CSS fade-out ends at the same time). */
 const BADGE_MS = 6000;
 
 const BAND_COLOR: Record<string, string> = {
-  PEAK: '#c0392b',
-  SHOULDER: '#e08a1e',
-  OFFPEAK: '#4f9e6a',
+  PEAK: '#b3261e',
+  SHOULDER: '#d97a12',
+  OFFPEAK: '#2f8a5c',
   ANYTIME: '#4a00c3',
   FREE: '#12c46e',
-  CONTROLLED_LOAD: '#1f9e8f',
+  CONTROLLED_LOAD: '#08756a',
   DEMAND: '#9a6430',
-  SOLAR: '#0d6e2d',
+  SOLAR: '#1b6b45',
 };
 
 function money(v: number): string {
@@ -306,8 +308,8 @@ function ChartHelp({
           {mode === 'loads' ? (
             <>
               <p>
-                This is your home's electricity use across a typical day, hour by hour — midnight on the left, midday in the
-                middle, midnight again on the right — split up by appliance.
+                This is your home's electricity use across a typical day, hour by hour: midnight on the left, midday in the
+                middle, midnight again on the right, split up by appliance.
               </p>
               <p>
                 It's everything the home uses, before any solar or battery, so it isn't the same as what you buy from the grid.
@@ -318,7 +320,7 @@ function ChartHelp({
           ) : (
             <>
               <p>
-                This is your home's electricity use across a typical day, hour by hour — midnight on the left, midday in the
+                This is your home's electricity use across a typical day, hour by hour: midnight on the left, midday in the
                 middle, midnight again on the right.
               </p>
               {plan?.variableWholesale ? (
@@ -335,7 +337,7 @@ function ChartHelp({
               ) : (
                 <p>
                   Bars above the line are the power you buy from the grid each hour, coloured by what {retailer} charges at that
-                  time of day — red for peak, orange or yellow for shoulder, green for off-peak and bright green for free. The
+                  time of day: red for peak, orange or yellow for shoulder, green for off-peak and bright green for free. The
                   figures along the top are what each price period costs you per {periodWord}.
                 </p>
               )}
@@ -482,7 +484,7 @@ function FixedStrip({
   const y0 = VH + 8;
   const h = STRIP_H - 12;
   return (
-    <g pointerEvents="none" textAnchor="middle" fontWeight={900} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke">
+    <g pointerEvents="none" textAnchor="middle" fontWeight={700} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke">
       {all.map((it, i) => {
         const x = M.left + i * (w + gap);
         const total = it.key === 'TOTAL';
@@ -843,7 +845,7 @@ function BilledChart({
           {/* Watermarks paint AFTER the bars (on top) with a white halo, so the $/kWh figures stay
               legible over tall bars. pointerEvents:none keeps the bars draggable underneath. */}
           {wholesale ? (
-            <g pointerEvents="none" fill={WHOLESALE_FILL} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke" opacity={0.92} textAnchor="middle" fontWeight={900}>
+            <g pointerEvents="none" fill={WHOLESALE_FILL} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke" opacity={0.92} textAnchor="middle" fontWeight={700}>
               <text x={M.left + PLOT_W * 0.28} y={M.top + 22} fontSize={22}>
                 {money(wholesaleCost)}
               </text>
@@ -856,7 +858,7 @@ function BilledChart({
               const run = bestRun.get(p.key)!;
               const cx = clampX(M.left + ((run.start + run.end) / 2) * SLOT);
               return (
-                <g key={`wm${p.key}`} pointerEvents="none" fill={p.color} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke" opacity={0.92} textAnchor="middle" fontWeight={900}>
+                <g key={`wm${p.key}`} pointerEvents="none" fill={p.color} stroke="#fff" strokeWidth={3.5} strokeLinejoin="round" paintOrder="stroke" opacity={0.92} textAnchor="middle" fontWeight={700}>
                   <text x={cx} y={M.top + 22} fontSize={22}>
                     {money(p.cost)}
                   </text>
@@ -888,7 +890,7 @@ function BilledChart({
                     paintOrder="stroke"
                     opacity={0.92}
                     textAnchor="middle"
-                    fontWeight={900}
+                    fontWeight={700}
                   >
                     <text x={it.cx} y={M.top + PLOT_H - 22} fontSize={20}>
                       {money(it.dollars)}

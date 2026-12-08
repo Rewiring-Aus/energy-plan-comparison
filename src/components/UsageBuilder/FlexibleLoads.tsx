@@ -121,7 +121,7 @@ export function FlexibleLoads({ home, behaviours, soakLabel, onToggle, onTune }:
           on={behaviours.heatPumpTimer}
           onToggle={(v) => onToggle({ heatPumpTimer: v })}
           title="Set a timer on your heat-pump hot water"
-          blurb="Heat pumps sip power — running midday soaks your solar cheaply."
+          blurb="Heat pumps sip power, so running at midday soaks up your solar cheaply."
         >
           <Slider label="Shifted to midday" value={pct(behaviours.heatPumpShare)} min={0} max={100} step={5} suffix="%" onChange={setPct('heatPumpShare')} />
         </BehaviourRow>
@@ -147,7 +147,7 @@ export function FlexibleLoads({ home, behaviours, soakLabel, onToggle, onTune }:
           on={behaviours.v2g}
           onToggle={(v) => onToggle({ v2g: v })}
           title="Get a V2G charger (car works as a home battery)"
-          blurb="Charges in your selected plan's cheapest hours and covers the evening peak — through a 7 kW charger."
+          blurb="Charges in your selected plan's cheapest hours and covers the evening peak, through a 7 kW charger."
         >
           <Slider label="Usable capacity" value={behaviours.v2gKwh} min={5} max={60} step={5} suffix=" kWh" onChange={(v) => onTune({ v2gKwh: v })} />
         </BehaviourRow>
@@ -168,7 +168,7 @@ export function FlexibleLoads({ home, behaviours, soakLabel, onToggle, onTune }:
         onToggle={(v) => onToggle({ plugBattery: v })}
         title="Buy a portable 5 kWh plug-in battery"
         blurb="Plugs into a normal power point: it charges in your plan's cheapest hours and runs the home through the evening peak. Good for apartments and renters."
-        note="Not yet legal to use this way in Australia — governments are working on standards to make it possible."
+        note="Not yet legal to use this way in Australia. Governments are working on standards to make it possible."
       />
     </div>
   );

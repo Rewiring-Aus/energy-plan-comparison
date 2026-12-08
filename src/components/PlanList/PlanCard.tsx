@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { CostResult, Plan } from '../../types';
-import { RoughBox } from '../ui/RoughBox';
 import { useUsageStore } from '../../store/usageStore';
 
 /** Energy Made Easy plan-page URL. The CDR plan id carries a "@EME"/"@VEC" aggregator-source suffix
@@ -51,9 +50,7 @@ export function PlanCard({ plan, result, rank, best, active, pinned, onSelect }:
     >
       {active && <span className="active-flag">← Active</span>}
       {best && (
-        <RoughBox fill="var(--yellow)" stroke="none" roughness={2.5} seed={99} className="best-flag">
-          Cheapest
-        </RoughBox>
+        <span className="best-flag">Cheapest</span>
       )}
 
       <div className="plan-head">
@@ -91,17 +88,8 @@ export function PlanCard({ plan, result, rank, best, active, pinned, onSelect }:
         </div>
 
         <div className="plan-price">
-          {best ? (
-            <RoughBox stroke="var(--purple)" strokeWidth={2} roughness={1.8} seed={98} className="price-box">
-              <span className="amount">{money(result.total)}</span>
-              <span className="per">{result.effectivePerKwh ? `${(result.effectivePerKwh * 100).toFixed(0)}c/kWh` : ''}</span>
-            </RoughBox>
-          ) : (
-            <>
-              <span className="amount">{money(result.total)}</span>
-              <span className="per">{result.effectivePerKwh ? `${(result.effectivePerKwh * 100).toFixed(0)}c/kWh` : ''}</span>
-            </>
-          )}
+          <span className="amount">{money(result.total)}</span>
+          <span className="per">{result.effectivePerKwh ? `${(result.effectivePerKwh * 100).toFixed(0)}c/kWh` : ''}</span>
         </div>
       </div>
 
